@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "code": "GH7JX",
+    "registeredDate": "2026-11-19",
+    "quantity": 2,
+    "totalAmount": 34.57,
+    "pickup": true,
+    "notes": "Lo recoge mi madre que tengo furbito"
+  },
+  {
+    "id": 3,
+    "code": "VGTY8",
+    "registeredDate": "2026-12-09",
+    "quantity": 1,
+    "totalAmount": 22.57,
+    "pickup": false,
+    "notes": "Lo recoge mi novia que tengo karate"
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "fullNameAuthor": "J.R.R. Tolkien",
+    "bookQuantity": 17,
+    "royalties": 16.2,
+    "alive": false,
+    "birthDateAuthor": "1897-03-18",
+    "language": "English"
+  },
+  {
+    "id": 3,
+    "fullNameAuthor": "Ursula K. Le Guin",
+    "bookQuantity": 19,
+    "royalties": 19.3,
+    "alive": false,
+    "birthDateAuthor": "1929-10-21",
+    "language": "English"
+  }
+]
