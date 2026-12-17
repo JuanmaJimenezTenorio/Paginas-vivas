@@ -4,7 +4,7 @@ info:
   description: API specification for a bookstore franchise Paginas Vivas.
   version: 1.0.0
 servers:
-  - url: 'https://localhost:8080'
+  - url: 'http://localhost:8080'
 paths:
   ####BOOK####
   /books:
@@ -920,7 +920,7 @@ components:
 
     BookingOut:
       allOf:
-        - $ref: '#/components/schemas/BookIn'
+        - $ref: '#/components/schemas/BookingIn'
         - type: object
           properties:
             id:
