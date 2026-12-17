@@ -1,0 +1,24 @@
+[
+  {
+    "id": 1,
+    "name": "Páginas Vivas - Las Fuentes",
+    "postalCode": 50013,
+    "address": "Calle de tal y cual, Nº 7",
+    "surface": 126.27,
+    "openHolidays": true,
+    "openingDate": "2022-04-28",
+    "latitude": 41.641639,
+    "longitude": -0.861092
+  },
+  {
+    "id": 5,
+    "name": "Páginas Vivas - San Fernando",
+    "postalCode": 11100,
+    "address": "Calle de cual y tal, Nº 3",
+    "surface": 92.35,
+    "openHolidays": false,
+    "openingDate": "2021-08-22",
+    "latitude": 36.457245,
+    "longitude": -6.214598
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "title": "El Hobbit",
+    "pageNumber": 300,
+    "price": 18.56,
+    "releaseDate": "1949-05-06",
+    "isbn": "CFGH78956",
+    "isNew": false
+  },
+  {
+    "id": 3,
+    "title": "El Imperio Final",
+    "pageNumber": 400,
+    "price": 22.56,
+    "releaseDate": "207-09-18",
+    "isbn": "LDKFJG4562",
+    "isNew": false
+  }
+]

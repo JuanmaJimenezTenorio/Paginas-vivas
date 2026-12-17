@@ -1,0 +1,13 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "/bookshops"
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "postBookshops-ok.json"
+  }
+}
