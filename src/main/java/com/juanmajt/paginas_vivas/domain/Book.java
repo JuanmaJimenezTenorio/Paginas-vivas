@@ -1,6 +1,7 @@
 package com.juanmajt.paginas_vivas.domain;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
@@ -11,6 +12,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 @Data
@@ -61,7 +63,7 @@ public class Book {
     @JsonBackReference("user-purchased-books")
     private List<User> buyers;
 
-    @ManyToMany(mappedBy = "books")
-    @JsonBackReference("booking-books")
-    private List<Booking> bookings;
+    @OneToMany(mappedBy = "book")
+    @JsonManagedReference("book-lines")
+    private List<BookingLine> bookingLines = new ArrayList<>();
 }

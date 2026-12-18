@@ -926,14 +926,14 @@ components:
               type: string
               format: date
               description: When did the users make de booking?
-              quantity:
-                type: number
-                format: int32
-                description: How many books do you want?
-              totalAmount:
-                type: number
-                format: float
-                description: Full cost of the booking
+            quantity:
+              type: number
+              format: int32
+              description: How many books do you want?
+            totalAmount:
+              type: number
+              format: float
+              description: Full cost of the booking
 
     ####ERRORS####
 
