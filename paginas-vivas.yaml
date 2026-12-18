@@ -762,7 +762,7 @@ components:
           type: string
           format: date
           description: When was it released? Or is it going to be release?
-        isbn:
+        ISBN:
           type: string
           description: Identification for the book
         isNew:
@@ -903,15 +903,7 @@ components:
     BookingIn:
       type: object
       properties:
-        quantity:
-          type: number
-          format: int32
-          description: How many copies of the book do you want?
-        totalAmount:
-          type: number
-          format: float
-          description: Full cost of the booking
-        inStorePickup:
+        pickup:
           type: boolean
           description: Have the collected the book/s?
         notes:
@@ -934,6 +926,14 @@ components:
               type: string
               format: date
               description: When did the users make de booking?
+              quantity:
+                type: number
+                format: int32
+                description: How many books do you want?
+              totalAmount:
+                type: number
+                format: float
+                description: Full cost of the booking
 
     ####ERRORS####
 
