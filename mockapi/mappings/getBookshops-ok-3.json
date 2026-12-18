@@ -1,0 +1,13 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "/bookshops/3"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "getBookshops-ok-3.json"
+  }
+}

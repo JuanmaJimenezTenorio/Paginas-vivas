@@ -1,0 +1,13 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "/bookshops/B"
+  },
+  "response": {
+    "status": 400,
+    "headers":{
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "badRequest.json"
+  }
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "fullNameUser": "Juan Manuel Jiménez Tenorio",
+    "membership": false,
+    "savedMoney": 0.0,
+    "birthDateUser": "1995-04-28",
+    "purchasedBooks": 7,
+    "email": "juanma@gmail.com"
+  },
+  {
+    "id": 8,
+    "fullNameUser": "Lolo Lolero Lolete",
+    "membership": true,
+    "savedMoney": 10.87,
+    "birthDateUser": "1796-09-12",
+    "purchasedBooks": 3,
+    "email": "lolo@gmail.com"
+  }
+]

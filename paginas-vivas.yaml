@@ -1,0 +1,983 @@
+openapi: 3.1.0
+info:
+  title: Paginas Vivas
+  description: API specification for a bookstore franchise Paginas Vivas.
+  version: 1.0.0
+servers:
+  - url: 'http://localhost:8080'
+paths:
+  ####BOOK####
+  /books:
+    get:
+      summary: Returns a list of books.
+      description: Get all the books available in the Database.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/BookOut'
+        '400':
+          description: There are validations errors (possible error in query params)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequest'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+
+    post:
+      summary: Registers a new book
+      description: A new book will be created in the database
+      requestBody:
+        description: Book details
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BookIn'
+      responses:
+        '201':
+          description: CREATED
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookOut'
+        '400':
+          description: Bad Request. There are validations errors
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequest'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+
+  /books/{bookId}:
+    get:
+      summary: Gets the info from one book
+      description: Gets all info from a book
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookOut'
+        '400':
+          description: Bad Request (possible errors with the id validation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequest'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFound'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+
+    put:
+      summary: Modify the info from an existing book
+      description: Modify all or part of the info in a existing book
+      requestBody:
+        description: Changes you want to make in the book
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BookIn'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookOut'
+        '400':
+          description: Bad Request. There are validations errors.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequest'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFound'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+
+    delete:
+      summary: Delete a book
+      description: Delete a book from the database permanently
+      responses:
+        '204':
+          description: OK. No Content.
+        '400':
+          description: Bad Request (possible errors with the id validation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequest'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFound'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+
+  /bookshops:
+    get:
+      summary: Returns a list of bookshops.
+      description: Get all the bookshops available in the database.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/BookshopOut'
+        '400':
+          description: There are validations errors (possible error in query params)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequest'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+
+    post:
+      summary: Registers a new bookshop
+      description: A new bookshop will be created in the database
+      requestBody:
+        description: Bookshop details
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BookshopIn'
+      responses:
+        '201':
+          description: CREATED
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookshopOut'
+        '400':
+          description: Bad Request. There are validations errors
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequest'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+
+
+  /bookshops/{bookshopId}:
+    get:
+      summary: Gets the info from one bookshop
+      description: Gets all info from a bookshop
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookshopOut'
+        '400':
+          description: Bad Request (possible errors with the id validation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequest'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFound'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+
+    put:
+      summary: Modify the info from an existing bookshop
+      description: Modify all or part of the info in a existing bookshop
+      requestBody:
+        description: Changes you want to make in the bookshop
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BookshopIn'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookshopOut'
+        '400':
+          description: Bad Request. There are validations errors.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequest'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFound'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+
+    delete:
+      summary: Delete a bookshop
+      description: Delete a bookshop from the database permanently
+      responses:
+        '204':
+          description: OK. No Content.
+        '400':
+          description: Bad Request (possible errors with the id validation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequest'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFound'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+
+
+  ####USER####
+
+  /users:
+    get:
+      summary: Returns a list of users.
+      description: Get all the users available in the database.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/UserOut'
+        '400':
+          description: There are validations errors (possible error in query params)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequest'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+
+    post:
+      summary: Registers a new user
+      description: A new user will be created in the database
+      requestBody:
+        description: User details
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserIn'
+      responses:
+        '201':
+          description: CREATED
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserOut'
+        '400':
+          description: Bad Request. There are validations errors
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequest'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+
+  /users/{userId}:
+    get:
+      summary: Gets the info from one user
+      description: Gets all info from an user
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserOut'
+        '400':
+          description: Bad Request (possible errors with the id validation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequest'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFound'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+
+    put:
+      summary: Modify the info from an existing user
+      description: Modify all or part of the info in a existing user
+      requestBody:
+        description: Changes you want to make in the user
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserIn'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserOut'
+        '400':
+          description: Bad Request. There are validations errors.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequest'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFound'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+
+    delete:
+      summary: Delete an user
+      description: Delete an user from the database permanently
+      responses:
+        '204':
+          description: OK. No Content.
+        '400':
+          description: Bad Request (possible errors with the id validation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequest'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFound'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+
+  ####AUTHOR####
+
+  /authors:
+    get:
+      summary: Returns a list of authors.
+      description: Get all the authors available in the database.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AuthorOut'
+        '400':
+          description: There are validations errors (possible error in query params)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequest'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+
+    post:
+      summary: Registers a new author
+      description: A new author will be created in the database
+      requestBody:
+        description: Author details
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuthorIn'
+      responses:
+        '201':
+          description: CREATED
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthorOut'
+        '400':
+          description: Bad Request. There are validations errors
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequest'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+
+  /authors/{authorId}:
+    get:
+      summary: Gets the info from one author
+      description: Gets all info from an author
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthorOut'
+        '400':
+          description: Bad Request (possible errors with the id validation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequest'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFound'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+
+    put:
+      summary: Modify the info from an existing author
+      description: Modify all or part of the info in a existing author
+      requestBody:
+        description: Changes you want to make in the author
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuthorIn'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthorOut'
+        '400':
+          description: Bad Request. There are validations errors.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequest'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFound'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+
+    delete:
+      summary: Delete an author
+      description: Delete an author from the database permanently
+      responses:
+        '204':
+          description: OK. No Content.
+        '400':
+          description: Bad Request (possible errors with the id validation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequest'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFound'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+
+  ####BOOKING####
+
+  /bookings:
+    get:
+      summary: Returns a list of bookings.
+      description: Get all the bookings available in the database.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/BookingOut'
+        '400':
+          description: There are validations errors (possible error in query params)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequest'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+
+    post:
+      summary: Registers a new booking
+      description: A new booking will be created in the database
+      requestBody:
+        description: Booking details
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BookingIn'
+      responses:
+        '201':
+          description: CREATED
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookingOut'
+        '400':
+          description: Bad Request. There are validations errors
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequest'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+
+  /bookings/{bookingId}:
+    get:
+      summary: Gets the info from one booking
+      description: Gets all info from a booking
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookingOut'
+        '400':
+          description: Bad Request (possible errors with the id validation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequest'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFound'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+
+    put:
+      summary: Modify the info from an existing booking
+      description: Modify all or part of the info in an existing booking
+      requestBody:
+        description: Changes you want to make in the booking
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BookingIn'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookingOut'
+        '400':
+          description: Bad Request. There are validations errors.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequest'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFound'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+
+    delete:
+      summary: Delete a booking
+      description: Delete a booking from the database permanently
+      responses:
+        '204':
+          description: OK. No Content.
+        '400':
+          description: Bad Request (possible errors with the id validation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequest'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFound'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+
+####COMPONENTS####
+
+components:
+  schemas:
+    BookIn:
+      type: object
+      properties:
+        title:
+          type: string
+          description: Book title
+        pageNumber:
+          type: number
+          format: int32
+          description: How many pages has the book?
+        price:
+          type: number
+          format: float
+          description: How much dos it cost?
+        releaseDate:
+          type: string
+          format: date
+          description: When was it released? Or is it going to be release?
+        ISBN:
+          type: string
+          description: Identification for the book
+        isNew:
+          type: boolean
+          description: Was it released soon?
+
+    BookOut:
+      allOf:
+        - $ref: '#/components/schemas/BookIn'
+        - type: object
+          properties:
+            id:
+              type: number
+              format: int64
+              description: Book Id
+
+    ####BOOKSHOP####
+
+    BookshopIn:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Bookshop's name
+        postalCode:
+          type: number
+          format: int32
+          description: Postal code where is the bookshop
+        address:
+          type: string
+          description: Bookshop's address
+        surface:
+          type: number
+          format: float
+          description: How big is the bookshop in m2?
+        openHolidays:
+          type: boolean
+          description: Is the bookshop opening on holidays?
+        openingDate:
+          type: string
+          format: date
+          description: When did the bookshop open?
+        latitude:
+          type: number
+          format: double
+          description: Bookshop's location latitude
+        longitude:
+          type: number
+          format: double
+          description: Bookshop's location longitude
+
+    BookshopOut:
+      allOf:
+        - $ref: '#/components/schemas/BookshopIn'
+        - type: object
+          properties:
+            id:
+              type: number
+              format: int64
+              description: Bookshop Id
+
+    ####USER####
+
+    UserIn:
+      type: object
+      properties:
+        fullNameUser:
+          type: string
+          description: Full name from the user
+        savedMoney:
+          type: number
+          format: float
+          description: How much money have they saved being members?
+        birthDateUser:
+          type: string
+          format: date
+          description: When were they born?
+        membership:
+          type: boolean
+          description: Are they members from the club?
+        purchasedBooks:
+          type: number
+          format: int32
+          description: How many books have they bought?
+        email:
+          type: string
+          description: Users email
+
+    UserOut:
+      allOf:
+        - $ref: '#/components/schemas/UserIn'
+        - type: object
+          properties:
+            id:
+              type: number
+              format: int64
+              description: User Id
+
+    ####AUTHOR####
+
+    AuthorIn:
+      type: object
+      properties:
+        fullNameAuthor:
+          type: string
+          description: Full name from the author
+        bookQuantity:
+          type: number
+          format: int32
+          description: How many books did he/she write?
+        royalties:
+          type: number
+          format: float
+          description: How much money does they win with every selling? (percentage)
+        alive:
+          type: boolean
+          description: Are they alive?
+        birthDateAuthor:
+          type: string
+          format: date
+          description: When were they born?
+        language:
+          type: string
+          description: What is their first language?
+
+    AuthorOut:
+      allOf:
+        - $ref: '#/components/schemas/AuthorIn'
+        - type: object
+          properties:
+            id:
+              type: number
+              format: int64
+              description: Author Id
+
+    ####BOOKING####
+
+    BookingIn:
+      type: object
+      properties:
+        pickup:
+          type: boolean
+          description: Have the collected the book/s?
+        notes:
+          type: string
+          description: Possible situation we should know (His father is coming to get the book with authorization)
+
+    BookingOut:
+      allOf:
+        - $ref: '#/components/schemas/BookingIn'
+        - type: object
+          properties:
+            id:
+              type: number
+              format: int64
+              description: Booking Id
+            code:
+              type: string
+              description: Identification for the booking (autogenerated and shown to user)
+            registeredDate:
+              type: string
+              format: date
+              description: When did the users make de booking?
+            quantity:
+              type: number
+              format: int32
+              description: How many books do you want?
+            totalAmount:
+              type: number
+              format: float
+              description: Full cost of the booking
+
+    ####ERRORS####
+
+    BadRequest:
+      type: object
+      properties:
+        errorCode:
+          type: number
+          format: int32
+          description: Http status code (400)
+        errorMessage:
+          type: string
+          description: Error message
+        errors:
+          type: array
+          items:
+            type: string
+
+    NotFound:
+      type: object
+      properties:
+        errorCode:
+          type: number
+          format: int32
+          description: Http status code (404)
+        errorMessage:
+          type: string
+          description: Error message
+        errors:
+          type: array
+          items:
+            type: string
+
+    InternalServerError:
+      type: object
+      properties:
+        errorCode:
+          type: number
+          format: int32
+          description: Http status code (500)
+        errorMessage:
+          type: string
+          description: Error message
+        errors:
+          type: array
+          items:
+            type: string

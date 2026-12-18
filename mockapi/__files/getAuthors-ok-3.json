@@ -1,0 +1,9 @@
+  {
+    "id": 3,
+    "fullNameAuthor": "Ursula K. Le Guin",
+    "bookQuantity": 19,
+    "royalties": 19.3,
+    "alive": false,
+    "birthDateAuthor": "1929-10-21",
+    "language": "English"
+  }
