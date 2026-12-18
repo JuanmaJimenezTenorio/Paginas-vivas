@@ -9,6 +9,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 @Data
@@ -56,12 +57,7 @@ public class Booking {
     @JsonBackReference("bookshop-bookings")
     private Bookshop bookshop;
 
-    @ManyToMany
-    @JoinTable(
-            name = "booking_books",
-            joinColumns = @JoinColumn(name = "booking_id"),
-            inverseJoinColumns = @JoinColumn(name = "book_id")
-    )
-    @JsonManagedReference("booking-books")
-    private List<Book> books;
+    @OneToMany(mappedBy = "booking", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonManagedReference("booking-lines")
+    private List<BookingLine> lines = new ArrayList<>();
 }
