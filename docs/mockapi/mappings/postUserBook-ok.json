@@ -1,0 +1,12 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "/users/3/books/3"
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "Content-Type": "application/json"
+    }
+  }
+}

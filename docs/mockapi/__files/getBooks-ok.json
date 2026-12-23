@@ -1,0 +1,24 @@
+[
+  {
+    "id": 3,
+    "title": "El Señor de los Anillos 1",
+    "pageNumber": 350,
+    "rate": 4.79,
+    "releaseDate": "1930-10-12",
+    "ISBN": "KJS45HD72",
+    "isNew": false,
+    "authorId": 3,
+    "publisherId": 3
+  },
+  {
+    "id": 4,
+    "title": "El Imperio Final",
+    "pageNumber": 400,
+    "rate": 4.55,
+    "releaseDate": "2017-09-18",
+    "ISBN": "LDK5FJG462",
+    "isNew": false,
+    "authorId": 3,
+    "publisherId": 3
+  }
+]

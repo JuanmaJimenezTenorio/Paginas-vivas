@@ -1,0 +1,11 @@
+{
+  "id": 3,
+  "title": "El mejor libro",
+  "comment": "Un pepinazo de libro",
+  "readingDays": 12,
+  "rate": 4.99,
+  "containSpoilers": true,
+  "date": "2022-10-21",
+  "userId": 3,
+  "bookId": 3
+}

@@ -1,0 +1,810 @@
+{
+  "info": {
+    "_postman_id": "2182af3c-fadf-43d7-b699-bb7655da618d",
+    "name": "Paginas vivas AA1 Parametrizado y Runner",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52996490",
+    "_collection_link": "https://go.postman.co/collection/52996490-2182af3c-fadf-43d7-b699-bb7655da618d?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "/authors",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"fullNameAuthor\": \"J.R.R. Tolkien\",\r\n    \"alive\": false,\r\n    \"birthDateAuthor\": \"1892-01-03\",\r\n    \"language\": \"English\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{HOST}}:{{PORT}}/authors",
+          "host": [
+            "{{HOST}}"
+          ],
+          "port": "{{PORT}}",
+          "path": [
+            "authors"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "/publishers",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Planeta del libro San Fernando\",\r\n    \"postalCode\": 11100,\r\n    \"ebookRatio\": 65.78,\r\n    \"foundationDate\": \"2001-10-10\",\r\n    \"active\": true,\r\n    \"latitude\": 36.454653,\r\n    \"longitude\": -6.237286\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{HOST}}:{{PORT}}/publishers",
+          "host": [
+            "{{HOST}}"
+          ],
+          "port": "{{PORT}}",
+          "path": [
+            "publishers"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "/users",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"fullNameUser\": \"Juanma\",\r\n    \"email\": \"juanma@gmail.com\",\r\n    \"booksPerMonth\": 3.4,\r\n    \"banned\": false,\r\n    \"birthDateUser\": \"1789-04-19\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{HOST}}:{{PORT}}/users",
+          "host": [
+            "{{HOST}}"
+          ],
+          "port": "{{PORT}}",
+          "path": [
+            "users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "/books",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"title\": \"El Señor de los anillos\",\r\n    \"pageNumber\": 495,\r\n    \"releaseDate\": \"1932-10-30\",\r\n    \"ISBN\": \"AA7AAAAA8A54A2\",\r\n    \"isNew\": false,\r\n    \"authorId\": 1,\r\n    \"publisherId\": 1\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{HOST}}:{{PORT}}/books",
+          "host": [
+            "{{HOST}}"
+          ],
+          "port": "{{PORT}}",
+          "path": [
+            "books"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "/books/{bookId}/reviews",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"title\": \"Chulaso\",\r\n    \"comment\": \"lo mejosito\",\r\n    \"readingDays\": 9,\r\n    \"rate\": 4.77,\r\n    \"containSpoilers\": false,\r\n    \"userId\": 1\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{HOST}}:{{PORT}}/books/1/reviews",
+          "host": [
+            "{{HOST}}"
+          ],
+          "port": "{{PORT}}",
+          "path": [
+            "books",
+            "1",
+            "reviews"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "/users/{userId}/books/{bookId}",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{HOST}}:{{PORT}}/users/1/books/1",
+          "host": [
+            "{{HOST}}"
+          ],
+          "port": "{{PORT}}",
+          "path": [
+            "users",
+            "1",
+            "books",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "/authors?alive=X&minBookQuantity=X&minPagesPerBook=X",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{HOST}}:{{PORT}}/authors?alive=false&minBookQuantity=0&minPagesPerBook=5",
+          "host": [
+            "{{HOST}}"
+          ],
+          "port": "{{PORT}}",
+          "path": [
+            "authors"
+          ],
+          "query": [
+            {
+              "key": "alive",
+              "value": "false"
+            },
+            {
+              "key": "minBookQuantity",
+              "value": "0"
+            },
+            {
+              "key": "minPagesPerBook",
+              "value": "5"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "/authors/{authorId}",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{HOST}}:{{PORT}}/authors/1",
+          "host": [
+            "{{HOST}}"
+          ],
+          "port": "{{PORT}}",
+          "path": [
+            "authors",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "/publishers?ebookRatio=0&active=true&postalCode=11100",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{HOST}}:{{PORT}}/publishers?minEbookRatio=20.49&active=true&postalCode=11100",
+          "host": [
+            "{{HOST}}"
+          ],
+          "port": "{{PORT}}",
+          "path": [
+            "publishers"
+          ],
+          "query": [
+            {
+              "key": "minEbookRatio",
+              "value": "20.49"
+            },
+            {
+              "key": "active",
+              "value": "true"
+            },
+            {
+              "key": "postalCode",
+              "value": "11100"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "/publishers/{publisherId}",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{HOST}}:{{PORT}}/publishers/1",
+          "host": [
+            "{{HOST}}"
+          ],
+          "port": "{{PORT}}",
+          "path": [
+            "publishers",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "/users?minBooksPerMonth=X&banned=false&minOnPropertyBooks=X",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{HOST}}:{{PORT}}/users?minBooksPerMonth=0.7&banned=false&minOnPropertyBooks=0",
+          "host": [
+            "{{HOST}}"
+          ],
+          "port": "{{PORT}}",
+          "path": [
+            "users"
+          ],
+          "query": [
+            {
+              "key": "minBooksPerMonth",
+              "value": "0.7"
+            },
+            {
+              "key": "banned",
+              "value": "false"
+            },
+            {
+              "key": "minOnPropertyBooks",
+              "value": "0"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "/users/{userId}",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{HOST}}:{{PORT}}/users/1",
+          "host": [
+            "{{HOST}}"
+          ],
+          "port": "{{PORT}}",
+          "path": [
+            "users",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "/books?minRate=X&isNew=false&minPageNumber=X",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{HOST}}:{{PORT}}/books?minRate=0.78&isNew=false&minPageNumber=100",
+          "host": [
+            "{{HOST}}"
+          ],
+          "port": "{{PORT}}",
+          "path": [
+            "books"
+          ],
+          "query": [
+            {
+              "key": "minRate",
+              "value": "0.78"
+            },
+            {
+              "key": "isNew",
+              "value": "false"
+            },
+            {
+              "key": "minPageNumber",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "/books/{bookId}",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{HOST}}:{{PORT}}/books/1",
+          "host": [
+            "{{HOST}}"
+          ],
+          "port": "{{PORT}}",
+          "path": [
+            "books",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "/authors/{authorId}/books?minRate=X&isNew=X",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{HOST}}:{{PORT}}/authors/1/books?minRate=0.8&isNew=false",
+          "host": [
+            "{{HOST}}"
+          ],
+          "port": "{{PORT}}",
+          "path": [
+            "authors",
+            "1",
+            "books"
+          ],
+          "query": [
+            {
+              "key": "minRate",
+              "value": "0.8"
+            },
+            {
+              "key": "isNew",
+              "value": "false"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "/publishers/{publisherId}/books?minRate=X&isNew=X",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{HOST}}:{{PORT}}/publishers/1/books?minRate=1.2&isNew=false",
+          "host": [
+            "{{HOST}}"
+          ],
+          "port": "{{PORT}}",
+          "path": [
+            "publishers",
+            "1",
+            "books"
+          ],
+          "query": [
+            {
+              "key": "minRate",
+              "value": "1.2"
+            },
+            {
+              "key": "isNew",
+              "value": "false"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "/reviews?minReadingDays=0&minRate=0&containSpoliers=true",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{HOST}}:{{PORT}}/reviews?minReadingDays=1&minRate=1.3&containSpoilers=false",
+          "host": [
+            "{{HOST}}"
+          ],
+          "port": "{{PORT}}",
+          "path": [
+            "reviews"
+          ],
+          "query": [
+            {
+              "key": "minReadingDays",
+              "value": "1"
+            },
+            {
+              "key": "minRate",
+              "value": "1.3"
+            },
+            {
+              "key": "containSpoilers",
+              "value": "false"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "/reviews/{reviewId}",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{HOST}}:{{PORT}}/reviews/1",
+          "host": [
+            "{{HOST}}"
+          ],
+          "port": "{{PORT}}",
+          "path": [
+            "reviews",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "/books/{bookId}/reviews",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{HOST}}:{{PORT}}/books/1/reviews",
+          "host": [
+            "{{HOST}}"
+          ],
+          "port": "{{PORT}}",
+          "path": [
+            "books",
+            "1",
+            "reviews"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "/users/{userId}/reviews?minRate=X&containSpoilers=X",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{HOST}}:{{PORT}}/users/1/reviews?minRate=0.5&containSpoilers=false",
+          "host": [
+            "{{HOST}}"
+          ],
+          "port": "{{PORT}}",
+          "path": [
+            "users",
+            "1",
+            "reviews"
+          ],
+          "query": [
+            {
+              "key": "minRate",
+              "value": "0.5"
+            },
+            {
+              "key": "containSpoilers",
+              "value": "false"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "/users/{userId}/books",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{HOST}}:{{PORT}}/users/1/books",
+          "host": [
+            "{{HOST}}"
+          ],
+          "port": "{{PORT}}",
+          "path": [
+            "users",
+            "1",
+            "books"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "/authors/{authorId}",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"fullNameAuthor\": \"Ursula K Le Guin\",\r\n    \"alive\": false,\r\n    \"birthDateAuthor\": \"1935-08-03\",\r\n    \"language\": \"English\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{HOST}}:{{PORT}}/authors/1",
+          "host": [
+            "{{HOST}}"
+          ],
+          "port": "{{PORT}}",
+          "path": [
+            "authors",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "/publishers/{publisherId}",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Planeta del libro Zaragoza\",\r\n    \"postalCode\": 50011,\r\n    \"ebookRatio\": 98.76,\r\n    \"foundationDate\": \"2001-10-10\",\r\n    \"active\": true,\r\n    \"latitude\": 59.454653,\r\n    \"longitude\": -36.237286\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{HOST}}:{{PORT}}/publishers/1",
+          "host": [
+            "{{HOST}}"
+          ],
+          "port": "{{PORT}}",
+          "path": [
+            "publishers",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "/users/{userId}",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"fullNameUser\": \"Mangorolo\",\r\n    \"email\": \"migueanhe@gmail.com\",\r\n    \"booksPerMonth\": 5.89,\r\n    \"banned\": false,\r\n    \"birthDateUser\": \"1743-03-29\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{HOST}}:{{PORT}}/users/1",
+          "host": [
+            "{{HOST}}"
+          ],
+          "port": "{{PORT}}",
+          "path": [
+            "users",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "/books/{bookId}",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"title\": \"Cuentos de Terramar\",\r\n    \"pageNumber\": 679,\r\n    \"releaseDate\": \"1932-10-30\",\r\n    \"ISBN\": \"BBBBBBBBBBB\",\r\n    \"isNew\": false,\r\n    \"authorId\": 1,\r\n    \"publisherId\": 1\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{HOST}}:{{PORT}}/books/1",
+          "host": [
+            "{{HOST}}"
+          ],
+          "port": "{{PORT}}",
+          "path": [
+            "books",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "/reviews/{reviewId}",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"title\": \"Tremendo\",\r\n    \"comment\": \"bastante guapo\",\r\n    \"readingDays\": 12,\r\n    \"rate\": 4.12,\r\n    \"containSpoilers\": false,\r\n    \"userId\": 1\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{HOST}}:{{PORT}}/reviews/1",
+          "host": [
+            "{{HOST}}"
+          ],
+          "port": "{{PORT}}",
+          "path": [
+            "reviews",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "/users/{userId}/books/{bookId}",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{HOST}}:{{PORT}}/users/1/books/1",
+          "host": [
+            "{{HOST}}"
+          ],
+          "port": "{{PORT}}",
+          "path": [
+            "users",
+            "1",
+            "books",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "/reviews/{reviewId}",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{HOST}}:{{PORT}}/reviews/1",
+          "host": [
+            "{{HOST}}"
+          ],
+          "port": "{{PORT}}",
+          "path": [
+            "reviews",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "/books/{bookId}",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{HOST}}:{{PORT}}/books/1",
+          "host": [
+            "{{HOST}}"
+          ],
+          "port": "{{PORT}}",
+          "path": [
+            "books",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "/users/{userId}",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{HOST}}:{{PORT}}/users/1",
+          "host": [
+            "{{HOST}}"
+          ],
+          "port": "{{PORT}}",
+          "path": [
+            "users",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "/publishers/{publisherId}",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{HOST}}:{{PORT}}/publishers/1",
+          "host": [
+            "{{HOST}}"
+          ],
+          "port": "{{PORT}}",
+          "path": [
+            "publishers",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "/authors/{authorId}",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{HOST}}:{{PORT}}/authors/1",
+          "host": [
+            "{{HOST}}"
+          ],
+          "port": "{{PORT}}",
+          "path": [
+            "authors",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

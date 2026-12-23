@@ -1,0 +1,9 @@
+  {
+      "id": 3,
+      "fullNameAuthor": "J.R.R. Tolkien",
+      "bookQuantity": 9,
+      "pagesPerBook": 359.78,
+      "alive": false,
+      "birthDateAuthor": "1892-03-21",
+      "language": "English"
+  }

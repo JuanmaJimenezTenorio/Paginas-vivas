@@ -1,0 +1,11 @@
+  {
+        "id": 3,
+        "title": "El peor libro",
+        "comment": "Un peñazo de libro",
+        "readingDays": 29,
+        "rate": 1.12,
+        "containSpoilers": false,
+        "date": "2022-10-21",
+        "userId": 3,
+        "bookId": 3
+  }

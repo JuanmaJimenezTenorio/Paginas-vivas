@@ -1,0 +1,14 @@
+{
+  "priority": 2,
+  "request": {
+    "method": "ANY",
+    "urlPattern": "/(authors|books|publishers|reviews|users)/28"
+  },
+  "response": {
+    "status": 404,
+    "headers":{
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "notFound.json"
+  }
+}

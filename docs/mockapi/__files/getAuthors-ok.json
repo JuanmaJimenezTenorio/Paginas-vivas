@@ -1,0 +1,20 @@
+[
+  {
+    "id": 3,
+    "fullNameAuthor": "J.R.R. Tolkien",
+    "bookQuantity": 9,
+    "pagesPerBook": 359.78,
+    "alive": false,
+    "birthDateAuthor": "1892-03-21",
+    "language": "English"
+  },
+  {
+    "id": 4,
+    "fullNameAuthor": "Ursula K. Le Guin",
+    "bookQuantity": 5,
+    "pagesPerBook": 297.34,
+    "alive": false,
+    "birthDateAuthor": "1929-10-21",
+    "language": "English"
+  }
+]

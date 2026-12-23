@@ -1,0 +1,11 @@
+  {
+      "id": 3,
+      "title": "El Señor de los Anillos 1",
+      "pageNumber": 350,
+      "rate": 4.79,
+      "releaseDate": "1930-10-12",
+      "ISBN": "KJS45HD72",
+      "isNew": false,
+      "authorId": 3,
+      "publisherId": 3
+  }

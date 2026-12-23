@@ -1,0 +1,14 @@
+{
+  "priority": 2,
+  "request": {
+    "method": "ANY",
+    "urlPattern": "/(authors|books|publishers|reviews|users)/V"
+  },
+  "response": {
+    "status": 400,
+    "headers":{
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "validationError.json"
+  }
+}
