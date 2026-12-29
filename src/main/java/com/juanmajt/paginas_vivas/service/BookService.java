@@ -3,6 +3,7 @@ package com.juanmajt.paginas_vivas.service;
 import com.juanmajt.paginas_vivas.domain.Author;
 import com.juanmajt.paginas_vivas.domain.Book;
 import com.juanmajt.paginas_vivas.domain.Publisher;
+import com.juanmajt.paginas_vivas.domain.User;
 import com.juanmajt.paginas_vivas.dto.BookInDTO;
 import com.juanmajt.paginas_vivas.dto.BookOutDTO;
 import com.juanmajt.paginas_vivas.exception.AuthorNotFoundException;
@@ -12,6 +13,7 @@ import com.juanmajt.paginas_vivas.exception.PublisherNotFoundException;
 import com.juanmajt.paginas_vivas.repository.AuthorRepository;
 import com.juanmajt.paginas_vivas.repository.BookRepository;
 import com.juanmajt.paginas_vivas.repository.PublisherRepository;
+import com.juanmajt.paginas_vivas.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -28,6 +30,8 @@ public class BookService {
     private AuthorRepository authorRepository;
     @Autowired
     private PublisherRepository publisherRepository;
+    @Autowired
+    private UserRepository userRepository;
 
     public List<BookOutDTO> getAllBooks(Float rate, Boolean isNew, Integer pageNumber) {
         List<Book> books = bookRepository.findWithFilters(rate, isNew, pageNumber);
@@ -88,6 +92,15 @@ public class BookService {
     public void deleteBook(Long bookId) throws BookNotFoundException {
         Book book = bookRepository.findById(bookId).orElseThrow(BookNotFoundException::new);
         Author author = book.getAuthor();
+
+        if (book.getUsers() != null) {
+            for (User user : new ArrayList<>(book.getUsers())) {
+                user.getOnPropertyBooksList().remove(book);
+                user.setOnPropertyBooks(user.getOnPropertyBooksList().size());
+                userRepository.save(user);
+            }
+            book.getUsers().clear();
+        }
 
         bookRepository.delete(book);
 
